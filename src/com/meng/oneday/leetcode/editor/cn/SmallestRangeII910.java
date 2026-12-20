@@ -4,6 +4,26 @@ import java.util.Arrays;
 
 class SmallestRangeII910 {
     /**
+     * 让小的变大，大的变小
+     * 解答成功:
+     * 	执行耗时:14 ms,击败了90.32% 的Java用户
+     * 	内存消耗:46.63 MB,击败了41.94% 的Java用户
+     * @param nums
+     * @param k
+     * @return
+     */
+    public int smallestRangeII(int[] nums, int k) {
+        Arrays.sort(nums);
+        int len = nums.length,res = nums[len - 1] - nums[0];
+        //将前i个变大，后面的变小
+        for (int i = 1 ; i < len ; i++){
+            int min = Math.min(nums[0] + k,nums[i] - k);
+            int max = Math.max(nums[i-1] + k ,nums[len-1] - k);
+            res = Math.min(res,max - min);
+        }
+        return res;
+    }
+    /**
      * 思路错误
      * @param nums
      * @param k
@@ -39,7 +59,7 @@ class SmallestRangeII910 {
      * @param k
      * @return
      */
-    public int smallestRangeII(int[] nums, int k) {
+    public int smallestRangeIIOther(int[] nums, int k) {
         Arrays.sort(nums);
         int n = nums.length;
         int ans = nums[n - 1] - nums[0];
